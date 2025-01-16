@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <main class="space-y-16 text-lg">
+    <header class="flex items-center gap-x-4 md:mt-24">
+      <img
+        src="/elvinfc.jpg"
+        alt="Elvin Freddrick"
+        class="w-14 h-14 rounded-full grayscale"
+      />
+      <div>
+        <h1 class="font-semibold">Elvin Freddrick Ciang 江鑑洋</h1>
+        <p class="text-neutral-300">Photographer</p>
+      </div>
+    </header>
+    <article class="space-y-12">
+      <section>
+        <h2 class="text-neutral-300 mb-2">About me</h2>
+        <p>
+          Hi, I'm Elvin, a first year undergraduate student at Universitas Kristen Maranatha Bandung majoring in
+          architecture. I'm a self-taught photographer who is also passionate about aviation and aerospace engineering.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-neutral-300 mb-4">More from me</h2>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-y-2 mx-4 md:mx-0 whitespace-nowrap">
+          <div>
+            <p class="text-neutral-500">Instagram</p>
+            <a href="https://instagram.com/elvinfccc" target="_blank" rel="noreferrer noopener"
+              class="text-neutral-300 hover:text-neutral-100 duration-200">elvinfccc</a>
+          </div>
+          <div>
+            <p class="text-neutral-500">Email</p>
+            <p class="text-neutral-300 hover:text-neutral-100 duration-200">elvinfc@gmail.com</p>
+          </div>
+          <div>
+            <p class="text-neutral-500">LinkedIn</p>
+            <a href="https://linkedin.com/in/elvin-freddrick-ciang-25a682313/" target="_blank" rel="noreferrer noopener"
+              class="text-neutral-300 hover:text-neutral-100 duration-200">Elvin Freddrick Ciang</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</Layout>
