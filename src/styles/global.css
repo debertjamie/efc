@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  src: url("/fonts/PTSans.ttf") format("ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  font-family: "PT Sans", sans-serif;
+}
