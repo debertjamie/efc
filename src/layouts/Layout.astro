@@ -11,6 +11,8 @@ title = title ? `${title} | Elvin FC` : "Elvin Freddrick Ciang";
 description =
   description ||
   "Elvin Freddrick Ciang is an architecture student and aviation enthusiast, passionate about design and innovation. Explore his portfolio, learn about his interests, and get in touch for collaborations or inquiries.";
+
+const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 
 <!doctype html>
@@ -36,6 +38,14 @@ description =
     <meta name="twitter:image" content="/background.png" />
     <meta name="twitter:image:alt" content="Background image of a design" />
 
+    {
+      googleSiteVerification && (
+        <meta
+          name="google-site-verification"
+          content={googleSiteVerification}
+        />
+      )
+    }
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
