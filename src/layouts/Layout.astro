@@ -1,52 +1,53 @@
 ---
+import "../styles/global.css";
+
 interface Props {
   title?: string;
   description?: string;
 }
 
-let {title, description} = Astro.props;
+let { title, description } = Astro.props;
 title = title ? `${title} | Elvin FC` : "Elvin Freddrick Ciang";
 description =
   description ||
-  "Elvin is an aspiring photographer and an aviation geek. See more about Elvin in here.";
+  "Elvin Freddrick Ciang is an architecture student and aviation enthusiast, passionate about design and innovation. Explore his portfolio, learn about his interests, and get in touch for collaborations or inquiries.";
 ---
 
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="description" content={description}/>
-  <meta name="viewport" content="width=device-width"/>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-  <meta name="generator" content={Astro.generator}/>
-  <title>{title}</title>
-</head>
-<body class="bg-neutral-950 text-neutral-50 mt-8 mx-auto px-4 max-w-2xl min-h-screen grid grid-rows-[1fr_auto]">
-<slot/>
-<footer class="mt-10 mb-2 text-center">
-  <p>(C) 2025 Elvin Freddrick Ciang, Debert Jamie Chanderson</p>
-  <p>
-    Created with <a href="https://astro.build" target="_blank" rel="norefferer noopener">Astro</a>
-  </p>
-</footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="Elvin Freddrick Ciang" />
+
+    <meta name="og:title" content={title} />
+    <meta name="og:description" content={description} />
+    <meta name="og:image" content="/background.png" />
+    <meta name="og:type" content="website" />
+    <meta name="og:url" content="https://elvinfc.vercel.app" />
+    <meta name="og:image" content="/background.png" />
+    <meta name="og:image:alt" content="Background image of a design" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:url" content="https://elvinfc.vercel.app" />
+    <meta name="twitter:image" content="/background.png" />
+    <meta name="twitter:image:alt" content="Background image of a design" />
+
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body
+    class="bg-neutral-950 text-neutral-50 mt-8 mx-auto px-4 max-w-2xl min-h-screen grid grid-rows-[1fr_auto]"
+  >
+    <slot />
+    <footer class="mt-10 mb-2 text-center">
+      <p>&#169; 2025-2026 Elvin Freddrick Ciang</p>
+      <p>Created with Astro and TailwindCSS</p>
+    </footer>
+  </body>
 </html>
-
-<style is:global>
-  ::-webkit-scrollbar {
-    width: 0;
-    background: transparent;
-  }
-
-  @font-face {
-    font-family: "PT Sans";
-    src: url("/fonts/PTSans.ttf") format("ttf");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  html {
-    font-family: "PT Sans", sans-serif;
-  }
-</style>
