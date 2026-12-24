@@ -1,0 +1,121 @@
+---
+const flights = [
+  { code: "EF101", skill: "AutoCAD", gate: "D1", status: "On Time" },
+  { code: "EF102", skill: "SketchUp", gate: "D2", status: "On Time" },
+  { code: "EF201", skill: "Photoshop", gate: "C1", status: "Boarding" },
+  { code: "EF202", skill: "Photography", gate: "C2", status: "Cruising" },
+  { code: "EF203", skill: "Hand Sketching", gate: "C3", status: "Boarding" },
+  { code: "EF301", skill: "Model Making", gate: "O1", status: "On Time" },
+  { code: "EF302", skill: "Presentation", gate: "O2", status: "Cruising" },
+];
+
+const statusColor: Record<string, string> = {
+  "On Time": "text-emerald-400",
+  Boarding: "text-amber-300",
+  Cruising: "text-sky-300",
+};
+
+// Pad every name to the same length so the tiles line up like a real board
+const width = Math.max(...flights.map((f) => f.skill.length));
+---
+
+<div class="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5 font-mono">
+  <div class="flex items-center justify-between pb-4 text-amber-300">
+    <p class="flex items-center gap-2 text-sm sm:text-base tracking-[0.3em]">
+      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+      </svg>
+      DEPARTURES
+    </p>
+    <p data-board-clock class="text-sm tabular-nums text-neutral-400">--:--</p>
+  </div>
+
+  <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[auto_1fr_auto_auto] gap-x-4 text-[10px] sm:text-xs tracking-widest text-neutral-500 border-b border-neutral-800 pb-2">
+    <p class="hidden sm:block">FLIGHT</p>
+    <p>SKILL</p>
+    <p class="hidden sm:block">GATE</p>
+    <p>STATUS</p>
+  </div>
+
+  <ul data-board class="divide-y divide-neutral-800/70">
+    {
+      flights.map((f) => (
+        <li
+          class="grid grid-cols-[1fr_auto] sm:grid-cols-[auto_1fr_auto_auto] items-center gap-x-4 py-2"
+          aria-label={`${f.skill}, ${f.status}`}
+        >
+          <p class="hidden sm:block text-sm text-amber-300/80" aria-hidden="true">
+            {f.code}
+          </p>
+          <p class="flex gap-0.5" aria-hidden="true">
+            {f.skill
+              .toUpperCase()
+              .padEnd(width)
+              .split("")
+              .map((ch) => (
+                <span
+                  data-flap={ch}
+                  class="relative inline-flex h-6 w-4 sm:h-7 sm:w-5 items-center justify-center rounded-sm bg-neutral-950 text-xs sm:text-sm text-neutral-100 after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-black/70"
+                >
+                  {ch}
+                </span>
+              ))}
+          </p>
+          <p class="hidden sm:block text-sm text-neutral-300" aria-hidden="true">
+            {f.gate}
+          </p>
+          <p
+            class={`text-xs sm:text-sm uppercase tracking-wider ${statusColor[f.status]}`}
+            aria-hidden="true"
+          >
+            {f.status}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+  // Local time in Bandung
+  const clock = document.querySelector<HTMLElement>("[data-board-clock]");
+  const tick = () => {
+    if (!clock) return;
+    clock.textContent = new Date().toLocaleTimeString("en-GB", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+  tick();
+  setInterval(tick, 30_000);
+
+  // Flip each tile through random letters before it settles on its own
+  const flip = (board: Element) => {
+    board.querySelectorAll<HTMLElement>("[data-flap]").forEach((tile, i) => {
+      const final = tile.dataset.flap ?? " ";
+      if (final === " ") return;
+      let steps = 6 + (i % 14) + Math.floor(Math.random() * 6);
+      const timer = setInterval(() => {
+        tile.textContent = --steps > 0 ? CHARS[Math.floor(Math.random() * CHARS.length)] : final;
+        if (steps <= 0) clearInterval(timer);
+      }, 55);
+    });
+  };
+
+  const board = document.querySelector("[data-board]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (board && !reduceMotion) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        flip(board);
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(board);
+  }
+</script>
