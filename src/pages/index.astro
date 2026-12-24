@@ -1,6 +1,37 @@
 ---
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
+import Stickers from "../components/Stickers.astro";
+import Skills from "../components/Skills.astro";
+
+const experiences = [
+  {
+    date: "Feb 2026 - Present",
+    title: "Publications & Documentation Member",
+    org: "IONIC ARCTHA, Architecture Student Association of Maranatha Christian University",
+    description: "Photograph departmental events such as seminars, workshops and excursions, and design the association's Instagram feed in Canva using a template I developed. Edited documentation is delivered within 3 days of each event for reports and promotion.",
+  },
+  {
+    date: "Nov 2025 - Present",
+    title: "Designer",
+    org: "Learning Area & Sensory Garden, TKK Trimulia Hits Bandung",
+    description: "Designing an early-childhood playground in SketchUp, from concept and layout to 3D visualization, with child-friendly principles like safety, material selection and play-zone planning. Working with 3 lecturers and 2 fellow students, and coordinating with the school to finalize the design.",
+  },
+  {
+    date: "Oct 2024 - Apr 2025",
+    title: "Community Service Member & Co-Author",
+    org: "Wiratha Fest 2024, LPPM Maranatha Christian University",
+    description: "Helped deliver \"Stop Bullying: Sayang Diri, Sayang Teman\", a six-month psychoeducation program for Grade 4–5 students at SDK Gamaliel Bandung, and co-authored the published article on its implementation and outcomes.",
+  },
+];
+
+// Put project images in public/projects/ and set image to e.g. "/projects/house.jpg"
+const projects: { title: string; description: string; image?: string }[] = [
+  { title: "Public Place and Sloping Site \"The Grove\"", description: "The name \"The Grove\" comes from English and means \"small forest\" or \"group of trees,\" symbolizing a lush and tranquil area where life, nature, and culinary experiences can flourish in harmony. The current trend is shifting from simply taking photos to \"whether a place makes you feel at home,\" where the quality of the experience is more important than mere visual gimmicks.", image: "/projects/project-1.png" },
+  { title: "Cluster Housing KBP \"Tatar Vikasaratna\"", description: "This residential concept is designed to grow gradually in line with the residents' needs and financial capabilities. The design prioritizes the functionality of the core spaces in the initial phase to minimize unused empty space, while also providing a well-thought-out development plan for future vertical or horizontal expansion.", image: "/projects/project-2.png" },
+  { title: "Global Prestasi School Area Mapping", description: "Landscape design guidelines for school campuses (preschool through high school) that include drop-off areas, parking lots, shelters, and gardens. The organic forms in the design are considered appropriate for the site's topography, avoiding the imposition of rigid, box-like geometries.", image: "/projects/project-3.png" },
+  { title: "Rebranding Taman Kota Bandung \"Taman Teduh\"", description: "Through this rebranding, Alun-Alun Cicendo will be transformed into Taman Teduh, a healing oasis in the heart of the city, using a shaded, sensory landscape approach, while preserving and reorganizing facilities such as the skatepark, basketball court, and row of MSME art market kiosks.", image: "/projects/project-4.png" },
+];
 ---
 
 <Layout>
@@ -28,21 +59,94 @@ import Layout from "../layouts/Layout.astro";
         </div>
       </div>
     </header>
-    <div class="flex gap-x-12">
+    <nav class="flex flex-wrap gap-x-8 gap-y-2">
+      <a href="#projects" class="underline">Projects</a>
       <a href="#about" class="underline">About Me</a>
+      <a href="#experience" class="underline">Experience</a>
+      <a href="#skills" class="underline">Skills</a>
+      <a href="#photo" class="underline">Photo</a>
       <a href="#contact" class="underline">Contact</a>
-    </div>
-    <article class="space-y-12">
-      <section id="about">
-        <h2 class="text-neutral-300">About Me</h2>
-        <p class="text-justify">
-          Hello, I'm Elvin Freddrick, an architecture student with a passion for
-          design and innovation. I'm currently pursuing my studies at Maranatha
-          Christian University in Bandung, Indonesia. My interests extend beyond
-          architecture; I have a keen interest in photography and aviation.
-        </p>
+    </nav>
+    <article class="space-y-16">
+      <section id="projects" class="space-y-4 scroll-mt-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-neutral-300">Selected Projects</h2>
+          <a
+            href="https://heyzine.com/flip-book/0111835385.html"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="group text-base text-neutral-400 underline underline-offset-4 decoration-neutral-600 hover:text-neutral-100 hover:decoration-neutral-300 duration-200"
+          >
+            View all projects
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {
+            projects.map((p) => (
+              <div class="group space-y-2">
+                <div class="aspect-4/3 overflow-hidden rounded-lg bg-neutral-800">
+                  {p.image && (
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      loading="lazy"
+                      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  )}
+                </div>
+                <p class="font-semibold">{p.title}</p>
+                <p class="text-base text-neutral-400">{p.description}</p>
+              </div>
+            ))
+          }
+        </div>
       </section>
-      <section id="contact">
+      <section id="about" class="space-y-6 scroll-mt-8">
+        <h2 class="text-neutral-300">About Me</h2>
+        <p>
+          I'm an architecture student with a passion for design and innovation. I
+          enjoy exploring new ideas and turning them into meaningful concepts. To me,
+          architecture is not only about buildings, but also about how spaces can
+          make people's daily lives better. My interests go beyond architecture, as
+          I also enjoy photography and aviation. Photography helps me notice small
+          details, while aviation keeps me curious about technology. I'm always eager
+          to learn something new and gain more experience.
+        </p>
+        <Stickers />
+      </section>
+      <section id="experience" class="space-y-4 scroll-mt-8">
+        <h2 class="text-neutral-300">Experience</h2>
+        <ol class="border-t border-neutral-800 divide-y divide-neutral-800">
+          {
+            experiences.map((e) => (
+              <li class="grid gap-1 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <p class="text-base text-neutral-500 tabular-nums">{e.date}</p>
+                <div>
+                  <p class="font-semibold">{e.title}</p>
+                  <p class="text-base text-neutral-400">{e.org}</p>
+                  <p class="mt-2 text-base text-neutral-300">{e.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <section id="skills" class="space-y-4 scroll-mt-8">
+        <h2 class="text-neutral-300">Skills</h2>
+        <Skills />
+      </section>
+      <section id="photo" class="space-y-4 scroll-mt-8">
+        <h2 class="text-neutral-300">Photo</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {
+            Array.from({ length: 6 }, () => (
+              <div class="aspect-square rounded-md bg-neutral-800" />
+            ))
+          }
+        </div>
+      </section>
+      <section id="contact" class="scroll-mt-8">
         <h2 class="text-neutral-300">Contact</h2>
         <div
           class="grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-y-2 gap-x-4 mx-4 md:mx-0 whitespace-nowrap"
