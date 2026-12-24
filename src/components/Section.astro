@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-8 space-y-8">
+  <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <!-- Heading column stays in view while its section scrolls past -->
+    <div class="lg:col-span-3 lg:sticky lg:top-8 self-start space-y-3">
+      <h2 class="text-2xl lg:text-3xl font-semibold tracking-tight text-balance">
+        {title}
+      </h2>
+      <slot name="aside" />
+    </div>
+    <div class="lg:col-span-9">
+      <slot />
+    </div>
+  </div>
+  <!-- Full-width content below the two columns, e.g. the sticker board -->
+  <slot name="full" />
+</section>
