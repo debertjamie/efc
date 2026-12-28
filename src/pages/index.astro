@@ -5,6 +5,7 @@ import Stickers from "../components/Stickers.astro";
 import Skills from "../components/Skills.astro";
 import Section from "../components/Section.astro";
 import Globe from "../components/Globe.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 
 const experiences = [
   {
@@ -39,7 +40,7 @@ const projects: { title: string; description: string; image?: string }[] = [
 <Layout>
   <main class="space-y-8 text-lg">
     <header class="pb-8">
-      <div class="absolute top-0 left-0 -z-10">
+      <div data-theme="dark" class="absolute top-0 left-0 -z-10">
         <div class="absolute inset-0 bg-neutral-900/50 w-screen h-36 md:h-52" />
         <img
           src="/background.png"
@@ -61,13 +62,14 @@ const projects: { title: string; description: string; image?: string }[] = [
         </div>
       </div>
     </header>
-    <nav class="flex flex-wrap gap-x-8 gap-y-2">
+    <nav class="flex flex-wrap items-center gap-x-8 gap-y-2">
       <a href="#projects" class="underline">Projects</a>
       <a href="#about" class="underline">About Me</a>
       <a href="#experience" class="underline">Experience</a>
       <a href="#skills" class="underline">Skills</a>
       <a href="#photo" class="underline">Photo</a>
       <a href="#contact" class="underline">Contact</a>
+      <ThemeToggle />
     </nav>
     <article class="space-y-16">
       <Section id="projects" title="Selected Projects">

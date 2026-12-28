@@ -17,11 +17,31 @@
 </div>
 
 <script>
-  import createGlobe from "cobe";
+  import createGlobe, { type COBEOptions } from "cobe";
 
   const BANDUNG: [number, number] = [-6.9175, 107.6191];
 
   const canvas = document.querySelector<HTMLCanvasElement>("#globe")!;
+
+  // WebGL can't read CSS colours, so each theme has its own set here
+  const THEMES = {
+    dark: {
+      dark: 1,
+      mapBrightness: 5,
+      baseColor: [0.35, 0.37, 0.4],
+      glowColor: [0.12, 0.13, 0.15],
+      markerColor: [0.47, 0.81, 0.56],
+    },
+    light: {
+      dark: 0,
+      mapBrightness: 1.4,
+      baseColor: [0.96, 0.98, 1],
+      glowColor: [0.8, 0.8, 0.8],
+      markerColor: [0.1, 0.5, 0.25],
+    },
+  } satisfies Record<string, Partial<COBEOptions>>;
+  const root = document.documentElement;
+  const colors = () => THEMES[root.dataset.theme === "light" ? "light" : "dark"];
 
   // Start with Bandung facing the viewer
   const rad = Math.PI / 180;
@@ -38,14 +58,10 @@
     ...size(),
     phi,
     theta,
-    dark: 1,
+    ...colors(),
     diffuse: 1.25,
     scale: 1.08,
     mapSamples: 18000,
-    mapBrightness: 5,
-    baseColor: [0.35, 0.37, 0.4],
-    glowColor: [0.12, 0.13, 0.15],
-    markerColor: [0.47, 0.81, 0.56],
     markerElevation: 0.01,
     markers: [{ id: "bandung", location: BANDUNG, size: 0.05 }],
   });
@@ -61,6 +77,10 @@
   canvas.style.opacity = "1";
 
   new ResizeObserver(() => globe.update(size())).observe(canvas);
+
+  new MutationObserver(() => globe.update(colors())).observe(root, {
+    attributeFilter: ["data-theme"],
+  });
 
   let drag: { x: number; y: number; phi: number; theta: number } | null = null;
 

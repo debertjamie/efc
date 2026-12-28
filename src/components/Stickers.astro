@@ -45,7 +45,7 @@ const stickers: Sticker[] = [
             src={s.src}
             alt=""
             draggable="false"
-            class="pointer-events-none w-full h-auto drop-shadow-[0_6px_10px_rgba(0,0,0,0.7)] transition-transform duration-200 ease-out group-hover:scale-110 group-focus-visible:scale-110"
+            class="pointer-events-none w-full h-auto drop-shadow-[0_6px_10px_var(--sticker-shadow)] transition-transform duration-200 ease-out group-hover:scale-110 group-focus-visible:scale-110"
           />
           <div class="pointer-events-none absolute left-1/2 top-full z-20 mt-3 w-56 -translate-x-1/2 translate-y-2 rounded-xl border border-neutral-700 bg-neutral-900 p-3 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
             <p class="text-sm leading-relaxed">{s.story}</p>
