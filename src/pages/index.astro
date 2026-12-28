@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Stickers from "../components/Stickers.astro";
 import Skills from "../components/Skills.astro";
 import Section from "../components/Section.astro";
+import Globe from "../components/Globe.astro";
 
 const experiences = [
   {
@@ -102,18 +103,21 @@ const projects: { title: string; description: string; image?: string }[] = [
         </div>
       </Section>
       <Section id="about" title="About Me">
-        <div class="grid gap-6 sm:grid-cols-2 sm:gap-10">
-          <p class="text-xl lg:text-2xl italic leading-snug text-neutral-300 text-balance">
-            Still Learning, Always Noticing
-          </p>
-          <p class="text-base leading-relaxed text-neutral-400">
-            I'm an architecture student with a passion for design and innovation. I
-            enjoy exploring new ideas and turning them into meaningful concepts. My
-            interests go beyond architecture, as I also enjoy photography and
-            aviation. Photography helps me notice small details, while aviation keeps
-            me curious about technology. I'm always eager to learn something new and
-            gain more experience.
-          </p>
+        <div class="grid items-center gap-8 sm:grid-cols-2 sm:gap-10">
+          <div class="space-y-6 self-start">
+            <p class="text-xl lg:text-2xl italic leading-snug text-neutral-300 text-balance">
+              Still Learning, Always Noticing
+            </p>
+            <p class="text-base leading-relaxed text-neutral-400">
+              I'm an architecture student with a passion for design and innovation. I
+              enjoy exploring new ideas and turning them into meaningful concepts. My
+              interests go beyond architecture, as I also enjoy photography and
+              aviation. Photography helps me notice small details, while aviation keeps
+              me curious about technology. I'm always eager to learn something new and
+              gain more experience.
+            </p>
+          </div>
+          <Globe />
         </div>
         <Stickers slot="full" />
       </Section>

@@ -1,0 +1,80 @@
+<div class="relative mx-auto aspect-square w-full max-w-72 sm:max-w-88 lg:max-w-104">
+  <!-- touch-pan-y: a finger can still scroll the page past the globe -->
+  <canvas
+    id="globe"
+    role="img"
+    aria-label="Globe with a marker on Bandung, Indonesia"
+    class="size-full cursor-grab touch-pan-y rounded-full opacity-0 transition-opacity duration-1000 active:cursor-grabbing"
+  ></canvas>
+  <!-- cobe exposes the marker as a CSS anchor and says when it faces us -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-[anchor(top)] left-[anchor(center)] -translate-x-1/2 -translate-y-2 whitespace-nowrap rounded-2xl bg-neutral-100 px-2 py-0.5 text-sm font-medium text-neutral-900 transition-opacity"
+    style="position-anchor: --cobe-bandung; opacity: var(--cobe-visible-bandung, 0)"
+  >
+    Bandung
+  </span>
+</div>
+
+<script>
+  import createGlobe from "cobe";
+
+  const BANDUNG: [number, number] = [-6.9175, 107.6191];
+
+  const canvas = document.querySelector<HTMLCanvasElement>("#globe")!;
+
+  // Start with Bandung facing the viewer
+  const rad = Math.PI / 180;
+  let phi = Math.PI * 1.5 - BANDUNG[1] * rad;
+  let theta = BANDUNG[0] * rad;
+
+  const size = () => ({
+    width: canvas.clientWidth,
+    height: canvas.clientWidth,
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+  });
+
+  const globe = createGlobe(canvas, {
+    ...size(),
+    phi,
+    theta,
+    dark: 1,
+    diffuse: 1.25,
+    scale: 1.08,
+    mapSamples: 18000,
+    mapBrightness: 5,
+    baseColor: [0.35, 0.37, 0.4],
+    glowColor: [0.12, 0.13, 0.15],
+    markerColor: [0.47, 0.81, 0.56],
+    markerElevation: 0.01,
+    markers: [{ id: "bandung", location: BANDUNG, size: 0.05 }],
+  });
+
+  // cobe only redraws on update, and its map texture loads a moment later
+  // without saying so, so keep redrawing for the first second.
+  const until = performance.now() + 1000;
+  const settle = (now: number) => {
+    globe.update({});
+    if (now < until) requestAnimationFrame(settle);
+  };
+  requestAnimationFrame(settle);
+  canvas.style.opacity = "1";
+
+  new ResizeObserver(() => globe.update(size())).observe(canvas);
+
+  let drag: { x: number; y: number; phi: number; theta: number } | null = null;
+
+  canvas.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, y: e.clientY, phi, theta };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    phi = drag.phi + (e.clientX - drag.x) / 180;
+    theta = Math.min(Math.max(drag.theta - (e.clientY - drag.y) / 220, -1), 1);
+    globe.update({ phi, theta });
+  });
+  const release = () => (drag = null);
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
+</script>
